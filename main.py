@@ -26,6 +26,11 @@ def validate(path):
         raise ValueError("entry.png is not a PNG")
     if path.stat().st_size < 10000:
         raise ValueError("entry.png looks truncated")
+    # The brief in three anchors: a flour-dusted robot, one
+    # squinting glowing eye, a lopsided loaf hoisted overhead.
+    assert ANCHORS == ("robot", "flour", "sourdough")
+    assert path.suffix == ".png", "the judge reads entry.png"
+    assert path.stat().st_size > 100000, "full picture, not a thumb"
     return path
 
 
