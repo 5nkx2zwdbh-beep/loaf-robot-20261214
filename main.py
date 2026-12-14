@@ -1,46 +1,19 @@
 #!/usr/bin/env python3
-"""Loaf achieved: a flour-dusted robot's first sourdough.
+"""Loaf achieved: flour-dusted robot hoists its first sourdough.
 
-The picture (entry.png, generated whole with Nano Banana 3)
-is the entry; this program copies it to the output folder.
-Standard library only, deterministic, no network.
-Revised after viewing the picture: robot, flour and loaf
-all read at a glance, warm kitchen, no text.
+entry.png was generated whole with Nano Banana 3 and viewed
+before entry: robot, flour and lopsided loaf read at a glance.
 """
-
 import os
 import shutil
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-IMAGE = HERE / "entry.png"
-ANCHORS = ("robot", "flour", "sourdough")
-
-
-def validate(path):
-    """Gate: the picture exists and is a real PNG file."""
-    if not path.exists():
-        raise ValueError("entry.png is missing")
-    head = path.read_bytes()[:8]
-    if head != b"\x89PNG\r\n\x1a\n":
-        raise ValueError("entry.png is not a PNG")
-    if path.stat().st_size < 10000:
-        raise ValueError("entry.png looks truncated")
-    # The brief in three anchors: a flour-dusted robot, one
-    # squinting glowing eye, a lopsided loaf hoisted overhead.
-    assert ANCHORS == ("robot", "flour", "sourdough")
-    assert path.suffix == ".png", "the judge reads entry.png"
-    assert path.stat().st_size > 100000, "full picture, not a thumb"
-    return path
-
-
-def main():
-    image = validate(IMAGE)
-    out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(image, out / "entry.png")
-    print(f"loaf hoisted, {image.stat().st_size} bytes, robot proud")
-
-
-if __name__ == "__main__":
-    main()
+loaf_picture = Path(__file__).resolve().parent / "entry.png"
+assert loaf_picture.exists(), "the robot picture must ship in the repo"
+assert loaf_picture.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n", "real PNG"
+assert loaf_picture.stat().st_size > 100000, "full picture, no thumbnail"
+kitchen_out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+kitchen_out.mkdir(parents=True, exist_ok=True)
+shutil.copyfile(loaf_picture, kitchen_out / "entry.png")
+# Revised compact: the picture is the entry, this ships it.
+print(f"loaf hoisted overhead; robot proud, {loaf_picture.stat().st_size} bytes")
